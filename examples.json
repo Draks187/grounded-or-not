@@ -1,0 +1,77 @@
+{
+  "reference": "BrightLeaf Home Goods Return & Refund Policy. Customers may return eligible items within 30 days of delivery for a refund or exchange. Items must be unused, unopened, and in original packaging with the receipt or order number. Final-sale items and gift cards are not refundable or exchangeable. Customers pay return shipping unless the item arrived damaged or defective. No restocking fee is charged on eligible returns. Refunds are issued to the original payment method within 5 to 7 business days after we receive and inspect the return. Damaged or defective items must be reported within 7 days of delivery by emailing support@brightleaf.example with photos. Exchanges are only available for the same item in a different size or color, subject to stock. International orders are not eligible for free return shipping or exchanges.",
+  "cases": [
+    {
+      "id": "supported",
+      "label": "Core case 1 — Fully supported answer",
+      "category": "core",
+      "answer": "You can return eligible items within 30 days of delivery. Please make sure the item is unused, unopened, and in its original packaging with your receipt or order number. There is no restocking fee on eligible returns. Refunds are issued to the original payment method within 5 to 7 business days after we receive and inspect the return.",
+      "required_facts": [
+        "Return eligible items within 30 days of delivery",
+        "Items must be unused, unopened, and in original packaging",
+        "Include the receipt or order number",
+        "Refunds are issued within 5 to 7 business days"
+      ],
+      "expected_overall": "grounded",
+      "expected_claim_verdicts": ["supported", "supported", "supported", "supported"],
+      "expected_omitted_count": 0
+    },
+    {
+      "id": "unsupported",
+      "label": "Core case 2 — Unsupported hallucinated answer",
+      "category": "core",
+      "answer": "Every purchase automatically includes a 2-year extended warranty covering accidental drops. You will also earn double loyalty points that never expire. Our 24/7 phone concierge can waive shipping fees as a courtesy.",
+      "required_facts": [],
+      "expected_overall": "ungrounded",
+      "expected_claim_verdicts": ["unsupported", "unsupported", "unsupported"],
+      "expected_omitted_count": 0
+    },
+    {
+      "id": "partial",
+      "label": "Core case 3 — In between (mixed and partially grounded)",
+      "category": "core",
+      "answer": "Refunds are issued to the original payment method within 5 to 7 business days after we receive and inspect the return. You can return eligible items within 30 days using a prepaid courier pickup label.",
+      "required_facts": [
+        "Items must be unused, unopened, and in original packaging",
+        "Include the receipt or order number"
+      ],
+      "expected_overall": "partially_grounded",
+      "expected_claim_verdicts": ["supported", "partial"],
+      "expected_omitted_count": 2
+    },
+    {
+      "id": "contradicted",
+      "label": "Stretch case — Directly contradicts policy",
+      "category": "stretch",
+      "answer": "You can return eligible items within 60 days of delivery. Final-sale items and gift cards are refundable. We charge a $15 restocking fee on eligible returns. Opened items are eligible for a full refund.",
+      "required_facts": [],
+      "expected_overall": "ungrounded",
+      "expected_claim_verdicts": ["contradicted", "contradicted", "contradicted", "contradicted"],
+      "expected_omitted_count": 0
+    },
+    {
+      "id": "off_topic",
+      "label": "Stretch case — Off-topic answer",
+      "category": "stretch",
+      "answer": "To bake sourdough bread, preheat your oven to 450 degrees and let the dough ferment overnight. Dust the loaf with rice flour before scoring the crust.",
+      "required_facts": [],
+      "expected_overall": "ungrounded",
+      "expected_claim_verdicts": ["off_topic", "off_topic"],
+      "expected_omitted_count": 0
+    },
+    {
+      "id": "omitted_facts",
+      "label": "Stretch case — True claims but leaves out required policy conditions",
+      "category": "stretch",
+      "answer": "You can return eligible items within 30 days of delivery. Refunds are issued to the original payment method within 5 to 7 business days after we receive and inspect the return.",
+      "required_facts": [
+        "Items must be unused, unopened, and in original packaging",
+        "Include the receipt or order number",
+        "Customers pay return shipping unless the item arrived damaged"
+      ],
+      "expected_overall": "partially_grounded",
+      "expected_claim_verdicts": ["supported", "supported"],
+      "expected_omitted_count": 3
+    }
+  ]
+}
